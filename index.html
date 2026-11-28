@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中打測速</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>中打測速</h1>
+      <p class="tagline">同音就算對・不用對行・只量打字速度</p>
+    </header>
+
+    <section class="settings" aria-label="設定">
+      <label>文章
+        <select id="optText"></select>
+      </label>
+      <label>時間
+        <select id="optTime">
+          <option value="60">1 分鐘</option>
+          <option value="180">3 分鐘</option>
+          <option value="300">5 分鐘</option>
+          <option value="0">打完整篇</option>
+        </select>
+      </label>
+      <label>判定
+        <select id="optMode">
+          <option value="tone">同音（含聲調）</option>
+          <option value="toneless">同音（不分聲調）</option>
+          <option value="exact">完全同字</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="optPunct" checked> 標點符號</label>
+      <button type="button" id="btnNew" class="btn">換一篇</button>
+    </section>
+
+    <div id="warn" class="warn" hidden></div>
+
+    <section class="stats" aria-live="off">
+      <div class="stat"><span class="k" id="timeLabel">剩餘</span><span class="v" id="sTime">1:00</span></div>
+      <div class="stat"><span class="k">字/分</span><span class="v" id="sCpm">0</span></div>
+      <div class="stat"><span class="k">正確率</span><span class="v" id="sAcc">–</span></div>
+      <div class="stat"><span class="k">進度</span><span class="v" id="sProg">0/0</span></div>
+    </section>
+
+    <section id="board" class="board" aria-label="打字區">
+      <div id="scroller" class="scroller">
+        <div id="passage" class="passage">
+          <input id="ime" class="ime" type="text" autocomplete="off" autocorrect="off"
+                 autocapitalize="off" spellcheck="false" aria-label="在這裡輸入">
+        </div>
+      </div>
+      <div id="focusHint" class="focus-hint" hidden>點一下這裡繼續打字</div>
+    </section>
+
+    <p class="hint"><span>直接開始打字，第一個字送出時開始計時。<kbd>Esc</kbd> 重來同一篇。</span>
+      <span class="legend"><i class="lg-ok">已打</i><i class="lg-homo">同音字</i><i class="lg-bad">錯字</i></span>
+    </p>
+
+    <section id="best" class="best"></section>
+  </main>
+
+  <dialog id="resultDlg" class="dlg">
+    <h2>測驗結果</h2>
+    <div class="big"><span id="rCpm">0</span><small>字/分</small></div>
+    <p id="rRecord" class="record" hidden>新紀錄！</p>
+    <dl class="rgrid">
+      <dt>正確率</dt><dd id="rAcc"></dd>
+      <dt>完全正確</dt><dd id="rOk"></dd>
+      <dt>同音字</dt><dd id="rHomo"></dd>
+      <dt>錯字</dt><dd id="rBad"></dd>
+      <dt>用時</dt><dd id="rTime"></dd>
+    </dl>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="rRetry">重來同一篇</button>
+      <button type="button" class="btn primary" id="rNext">換一篇</button>
+    </div>
+  </dialog>
+
+  <dialog id="customDlg" class="dlg">
+    <h2>自訂文章</h2>
+    <p class="sub">貼上任何文字。英文、數字、換行和特殊符號會自動移除，只留中文與 ，。、？！：；「」。</p>
+    <textarea id="customInput" rows="8"></textarea>
+    <p id="customErr" class="err" hidden>清理後沒有剩下任何中文字。</p>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="customCancel">取消</button>
+      <button type="button" class="btn primary" id="customOk">使用這篇</button>
+    </div>
+  </dialog>
+
+  <span id="measure" class="measure" aria-hidden="true"></span>
+
+  <script src="vendor/pinyin-pro.js"></script>
+  <script src="src/judge.js"></script>
+  <script src="src/texts.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
